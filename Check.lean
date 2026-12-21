@@ -1,49 +1,53 @@
 module
 
 import QndLean4
+meta import Lean.Elab.Command
+meta import Lean.Util.CollectAxioms
 
-/- Inspect the main results and their proof dependencies. -/
+/-!
+# Axiom audit
+
+Check every declaration of the proof library, including the auxiliary
+modules on racks. A missing module or an unexpected axiom fails the build.
+-/
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let expected : Array Name := #[
+    `Reconstruction.ConjugacyClasses,
+    `Reconstruction.DerivedSeries,
+    `Reconstruction.GroupRingOperators,
+    `Reconstruction.IntegralPairing,
+    `Reconstruction.KeiRecognition,
+    `Reconstruction.KinkOrbits,
+    `Reconstruction.LabelledRacks,
+    `Reconstruction.PairingDefect,
+    `Reconstruction.RackRing,
+    `Reconstruction.RelativeCohomology,
+    `Reconstruction.SemiLatinKei,
+    `Reconstruction.ShiftBound,
+    `Reconstruction.TensorSeparation,
+    `Reconstruction.TranslationDescent]
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut seen : Array Name := #[]
+  let mut count : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`Reconstruction).isPrefixOf mod then
+      seen := seen.push mod
+      for decl in data.constNames do
+        let deps ← collectAxioms decl
+        for ax in deps do
+          unless allowed.contains ax do
+            throwError "Unexpected axiom {ax} used by {decl} in {mod}"
+        count := count + 1
+  for mod in expected do
+    unless seen.contains mod do
+      throwError "Missing proof module {mod}"
+  if count == 0 then throwError "The proof library is empty"
+  logInfo m!"Verified {count} declarations in {seen.size} proof modules."
+
+/- The three correspondences are also checked by name. -/
 #check Reconstruction.SemiLatin.reconstruction
 #check Reconstruction.Action.reconstruction
 #check Reconstruction.Action.Conjugates.reconstruction
-
-#print axioms Reconstruction.Descent.kernel_invariant
-#print axioms Reconstruction.Descent.descent
-#print axioms Reconstruction.Recognition.aug_unique
-#print axioms Reconstruction.Recognition.preserves_aug
-#print axioms Reconstruction.Recognition.reconstruct
-#print axioms Reconstruction.Recognition.surjections
-#print axioms Reconstruction.Recognition.isomorphisms
-#print axioms Reconstruction.Kei.columns
-#print axioms Reconstruction.Kei.permutation
-#print axioms Reconstruction.Kei.recognized
-#print axioms Reconstruction.Kei.reconstruction
-#print axioms Reconstruction.Pairing.connected_isometry
-#print axioms Reconstruction.Pairing.shift_mod_nested
-#print axioms Reconstruction.Pairing.shift_pairing
-#print axioms Reconstruction.Integral.small
-#print axioms Reconstruction.Integral.connected_reconstruction
-#print axioms Reconstruction.Energy.small
-#print axioms Reconstruction.SemiLatin.left_regular
-#print axioms Reconstruction.SemiLatin.difference_hypothesis
-#print axioms Reconstruction.SemiLatin.reconstruction
-#print axioms Reconstruction.Derived.thirdDerivedOfSquare
-#print axioms Reconstruction.Derived.differenceInSpan
-#print axioms Reconstruction.Derived.infiniteOrbits
-#print axioms Reconstruction.Derived.annihilatorZero
-#print axioms Reconstruction.Operators.cosetDivisibility
-#print axioms Reconstruction.Operators.extractGroupRing
-#print axioms Reconstruction.Operators.recognizeOperator
-#print axioms Reconstruction.Operators.recognizeTranslations
-#print axioms Reconstruction.Separation.simultaneous
-#print axioms Reconstruction.Separation.tensorAction_injective
-#print axioms Reconstruction.Labelled.recognized
-#print axioms Reconstruction.Labelled.reconstruction
-#print axioms Reconstruction.Action.data
-#print axioms Reconstruction.Action.reconstruction
-#print axioms Reconstruction.Action.Conjugates.idem
-#print axioms Reconstruction.Action.Conjugates.reconstruction
-#print axioms Reconstruction.Fibres.shortExact_of_freeFibres
-#print axioms Reconstruction.Fibres.kerEquiv
-#print axioms Reconstruction.Relative.cohomologyEquiv
-#print axioms Reconstruction.Relative.eq_of_agree_pair

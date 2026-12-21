@@ -1,15 +1,24 @@
-# QndLean4
+# Reconstruction from integral rack rings in Lean 4
 
-Lean 4 proofs on reconstruction from integral quandle and rack rings.
+An integral rack ring has a preferred basis. Its augmentation ideal contains
+none of the basis elements. Can the multiplication of their differences still
+determine the rack?
 
-For a nonempty right rack $X$, the ring $\mathbb Z[X]$ has basis $a_x$ and product
-$a_x a_y = a_{x*y}$. Its augmentation ideal $\Delta(X)$ is the kernel of the map
-sending each $a_x$ to $1$. We allow nonassociative rings without a unit.
+We prove that it does for semi-Latin keis and for certain racks with a group
+action. In fact, for either target, the ideal determines **every surjective
+homomorphism** into that target.
 
-## The reconstruction problem
+[**Paper**](Reconstruction.pdf) · [LaTeX source](Reconstruction.tex) · [Proof guide](Proof.md) · [Lean library](QndLean4.lean)
 
-Given a rack map $Y\to X$, extend it linearly and then restrict to the augmentation ideal.
-When do these operations give bijections?
+*Reconstruction from integral rack rings and their augmentation ideals*  
+Andrei Churakov
+
+## Main results
+
+Let $Y$ and $X$ be nonempty right racks. Write $\mathbb Z[X]$ for the free
+abelian group with multiplication $a_x a_y = a_{x*y}$, and $\Delta(X)$ for
+the kernel of the augmentation $a_x \mapsto 1$. The rings need not be
+associative or unital. Consider linear extension followed by restriction.
 
 $$
 \mathrm{Surj}(Y,X)
@@ -17,17 +26,34 @@ $$
 \longrightarrow \mathrm{Surj}(\Delta(Y),\Delta(X)).
 $$
 
-The first set consists of surjective rack homomorphisms. The other two consist of surjective
-ring homomorphisms. Each reconstruction theorem below proves that **both arrows are
-bijections**, also when all three sets are restricted to isomorphisms.
+Here $\mathrm{Surj}$ denotes surjective rack homomorphisms in the first
+term and surjective ring homomorphisms in the other two.
 
-### Semi-Latin keis
+**[Theorem A](Reconstruction/SemiLatinKei.lean#L132-L133).**
+If $X$ is a [semi-Latin kei](Reconstruction/KeiRecognition.lean#L31), both
+arrows are bijections for every $Y$. The same holds for isomorphisms.
 
-[`Reconstruction.SemiLatin.reconstruction`](QndInfinite.lean) applies to any nonempty
-right rack $Y$ and any semi-Latin kei $X$. Thus $x*x=x$, $(x*y)*y=x$, and for each
-$x$ the map $y\mapsto x*y$ is injective. There is no finiteness or connectedness hypothesis.
+A kei is a quandle with involutive right translations. It is semi-Latin if
+each left translation is injective. For example, $x*y=2y-x$ on the integers
+satisfies these conditions, although each right translation preserves parity
+and no left translation is onto.
 
-In particular, for such a target $X$,
+**[Theorem B](Reconstruction/ConjugacyClasses.lean#L261-L262).**
+Suppose $G$ acts on $X$ and there is an injective
+[labelling](Reconstruction/ConjugacyClasses.lean#L28) $c$ by nonidentity elements
+generating $G$, with $c(gx)=gc(x)g^{-1}$ and $x*y=c(y)x$.
+The same conclusions hold under three hypotheses on $G$.
+
+* $G$ has [no nontrivial mixed identities](Reconstruction/TensorSeparation.lean#L52).
+* The third derived subgroup $G^{(3)}$ contains an element of infinite order.
+* Every cyclic subgroup of $G^{(3)}$ has infinite index in $G^{(3)}$.
+
+**[Corollary 4.5](Reconstruction/ConjugacyClasses.lean#L330-L332).**
+Theorem B applies to a generating conjugacy class of a nonidentity element
+in such a group. For the convention $x*y=y^{-1}xy$, the label of $y$ is
+$y^{-1}$.
+
+Consequently, for each of these targets,
 
 $$
 Y\cong X \quad\Longleftrightarrow\quad
@@ -35,69 +61,58 @@ Y\cong X \quad\Longleftrightarrow\quad
 \Delta(Y)\cong\Delta(X).
 $$
 
-### Conjugacy classes
+## The formalization
 
-[`Reconstruction.Action.Conjugates.reconstruction`](QndAction.lean) takes $X$ to be the
-conjugacy class of a nonidentity element $m$ whose conjugates generate $G$, with
-$x*y=y^{-1}xy$. The source $Y$ can again be any nonempty right rack. The theorem uses
-three explicit group hypotheses.
+The proofs share a [descent lemma](Reconstruction/TranslationDescent.lean#L167-L168).
+A surjection of ideals induces endomorphisms of the target ideal.
+The main step is to recognize each of them as a right translation.
+For keis we use an integral pairing. For Theorem B we recover the
+endomorphisms inside the integral group ring.
 
-* $G$ has no nontrivial mixed identities, in the sense of
-  [`Separation.NoMixedIdentities`](QndSeparation.lean).
-* Every cyclic subgroup of the third derived subgroup $G^{(3)}$ has infinite index in $G^{(3)}$.
-* $G^{(3)}$ contains an element of infinite order.
+The [proof guide](Proof.md) follows the paper section by section.
+It also records the hypotheses of two independent lemmas about racks
+with free kink orbits and relative cohomology. These lemmas are separate
+from the proofs of Theorems A and B.
 
-The more general [`Action.reconstruction`](QndAction.lean) uses an injective equivariant
-labelling of a rack by nonidentity elements generating the acting group. Each label acts
-as the corresponding right translation.
+## Build
 
-## Guide to the proofs
-
-All declarations below are in the namespace `Reconstruction`.
-
-| Step | File and principal declaration |
-| --- | --- |
-| Descend right translations through a surjection of ideals | [`Descent.descent`](QndDescent.lean) |
-| Recover rack maps from the descended translations | [`Recognition.reconstruct`](QndRecognition.lean) |
-| Pass from preservation of basis differences to recognition for arbitrary sources | [`Kei.recognized`](QndKei.lean) |
-| Control the change of the integral pairing on nested products | [`Pairing.shift_pairing`](QndPairing.lean) |
-| Treat the connected case | [`Integral.connected_reconstruction`](QndIntegral.lean) |
-| Treat infinite targets by double shifts and integral inequalities | [`Energy.small`](QndEnergy.lean), [`SemiLatin.difference_hypothesis`](QndInfinite.lean) |
-| Relate the third derived subgroup to products of differences | [`Derived.differenceInSpan`](QndDerived.lean) |
-| Detect operators by products in two variables | [`Separation.tensorAction_injective`](QndSeparation.lean) |
-| Recognize translations in the integral group ring | [`Operators.recognizeOperator`](QndOperators.lean), [`Labelled.reconstruction`](QndLabelled.lean) |
-
-For a general source the descended maps need not be assumed involutive. The proof first
-handles surjective endomorphisms of $\Delta(X)$ and then applies that result to the
-descended maps. In the connected case the proof uses vanishing of additive functionals.
-The separation argument for conjugacy classes uses explicit permutation witnesses.
-
-## Scope of the topological applications
-
-The conjugacy-class theorem gives the algebraic step for applications to prime knots.
-Identifying a fundamental quandle with the required class, verifying the group hypotheses
-for knot groups or their quotients, and recovering the knot from its quandle remain external
-to this formalization.
-
-Two further modules prove algebraic steps for framed racks. Under the free-fibre
-hypothesis, [`Fibres.shortExact_of_freeFibres`](QndFibres.lean) identifies the kernel
-of summation over fibres with the image of the kink operator minus the identity.
-[`Relative.cohomologyEquiv` and `Relative.eq_of_agree_pair`](QndRelative.lean)
-give the cohomology calculation and the uniqueness step under explicit exactness
-and vanishing hypotheses. The geometric vanishing and the full framed-link
-reconstruction statement remain open in this Lean development.
-
-## Build and check
-
-Use Lean 4.37.0-rc1 via elan. The Lake manifest pins Mathlib and its dependencies.
-From the repository root, run
+With [elan](https://github.com/leanprover/elan) installed, run the following
+commands from the root of the repository.
 
 ```sh
 lake exe cache get
-lake --wfail build QndLean4
-lake env lean -DwarningAsError=true Check.lean
+lake build
 ```
 
-[`Check.lean`](Check.lean) prints the three main statements and reports the axioms of
-40 declarations. The expected dependencies are subsets of `propext`, `Classical.choice`,
-and `Quot.sound`. Import [`QndLean4`](QndLean4.lean) to use the whole library.
+The project uses [Lean 4.37.0-rc1](lean-toolchain) and
+[Mathlib at `02a839b`](https://github.com/leanprover-community/mathlib4/tree/02a839bc624a28155c9f37ede1e7945c955633f4).
+The default build runs the [axiom audit](Check.lean). It checks every
+declaration in the fourteen proof modules and rejects any axiom outside
+`propext`, `Classical.choice` and `Quot.sound`.
+
+## Definitions and usage
+
+The following names are relative to the namespace `Reconstruction`.
+
+| Object | Lean declaration | Source |
+| --- | --- | --- |
+| Right rack | `Recognition.RightRack` | [RackRing.lean](Reconstruction/RackRing.lean#L28) |
+| Integral rack ring | `Recognition.ZR` | [RackRing.lean](Reconstruction/RackRing.lean#L34) |
+| Augmentation ideal | `Recognition.Δ` | [RackRing.lean](Reconstruction/RackRing.lean#L73) |
+| Linear extension on isomorphisms | `Recognition.extendIso` | [RackRing.lean](Reconstruction/RackRing.lean#L408) |
+| Restriction on isomorphisms | `Recognition.restrictIso` | [RackRing.lean](Reconstruction/RackRing.lean#L411) |
+| Conjugacy class | `Action.Conjugates` | [ConjugacyClasses.lean](Reconstruction/ConjugacyClasses.lean#L272) |
+
+For example, the following instance of Theorem A says that every
+isomorphism of augmentation ideals lifts to a unique isomorphism of
+the integral rack rings.
+
+```lean
+import QndLean4
+
+open Reconstruction Reconstruction.Recognition
+
+example {X Y : Type*} [Mul X] [Mul Y] [Kei.SemiLatinKei X] [RightRack Y] :
+    Function.Bijective (restrictIso (Y := Y) (X := X)) :=
+  (SemiLatin.reconstruction (X := X) (Y := Y)).2.2
+```

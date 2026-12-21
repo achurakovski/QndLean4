@@ -1,0 +1,807 @@
+% Compile twice with pdflatex. The bibliography is included below.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=154mm,textheight=232mm,centering,headsep=6mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{26,56,86}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\hypersetup{pdftitle={Reconstruction from integral rack rings and their augmentation ideals},
+ pdfauthor={Andrei Churakov}, pdfkeywords={rack ring, quandle ring, augmentation ideal, semi-Latin kei, isomorphism problem}, pdfsubject={The isomorphism problem for integral rack rings}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.3em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\Delta}
+\newcommand{\Qnd}{\mathsf{Qnd}}
+\newcommand{\Ring}{\mathsf{Ring}}
+\newcommand{\sur}{\twoheadrightarrow}
+\DeclareMathOperator{\Surj}{Surj}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclarePairedDelimiter{\pair}{\langle}{\rangle}
+\newcommand{\ip}[2]{\pair{#1,#2}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Rack}{\mathsf{Rack}}
+\title[Reconstruction from integral rack rings]{Reconstruction from integral rack rings\\ and their augmentation ideals}
+\author{Andrei Churakov}
+\address{Laboratory for Continuous Mathematical Education,\newline 41G Rizhsky Avenue, Saint-Petersburg, Russia}
+\email{achurakovski@gmail.com}
+\date{}
+\subjclass[2020]{Primary 20N02, Secondary 17D99, 16S34}
+\keywords{Quandle ring, rack ring, isomorphism problem, augmentation ideal, semi-Latin kei, conjugacy class}
+
+\begin{document}
+\begin{abstract}
+Let $X$ be a semi-Latin kei and let $Y$ be a rack. We prove that every
+surjective ring homomorphism $\Delta(Y)\to\Delta(X)$ between the integral
+augmentation ideals is induced by a unique surjection $Y\to X$.
+The same is true for the integral rack rings and for isomorphisms.
+Neither finiteness nor connectedness is required. We also obtain these
+correspondences for generating conjugacy classes in groups satisfying
+explicit conditions on mixed identities and the third derived subgroup.
+In both cases we descend the right translations of the source through a
+surjection of ideals and recognize them in the target.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The elements of a rack $X$ form a distinguished basis of its integral
+ring $\Z[X]$. The augmentation ideal $\D(X)$ contains none of these basis
+elements. It does contain their differences, and multiplication by a
+difference records the difference of two right translations. How much
+of the rack can one recover from this multiplication?
+
+Quandles arose in knot theory in the work of Joyce~\cite{Joyce} and
+Matveev~\cite{Matveev}. The quandle axioms describe the changes of
+arc labels under the Reidemeister moves. Dropping idempotence gives
+the more general notion of a rack. All racks in this paper are nonempty
+and we use right translations.
+
+Bardakov, Passi and Singh~\cite[Question~7.4]{BPS} asked whether
+isomorphic rack rings have isomorphic underlying racks. This is the
+analogue of the isomorphism problem for group rings. Even for integral
+quandle rings the answer can be negative. The two nonisomorphic
+seven-element quandles of Elhamdadi, Fernando and
+Tsvelikhovskiy~\cite[Example~5.10]{EFT} have isomorphic integral rings.
+Indeed, their change of basis fixes all basis elements except $a_6$,
+which it sends to $a_5+a_6-a_7$. Its matrix and its inverse are integral.
+
+We ask when one can recover the maps as well as the objects.
+Write $\Rack$ for the category of racks, $\Qnd$ for its full subcategory
+of quandles, and $\Ring$ for the category of rings, with neither
+associativity nor a unit required. Extending maps additively gives a
+functor $\Z[-]\colon\Rack\to\Ring$ and its restriction to $\Qnd$.
+For a source $Y$ and a target $X$ we study the maps
+\begin{equation}\label{eq:maps}
+\Surj_{\Rack}(Y,X)
+ \xrightarrow{\ \Z[-]\ }
+\Surj_{\Ring}(\Z[Y],\Z[X])
+ \xrightarrow{\ \mathrm{res}\ }
+\Surj_{\Ring}(\D(Y),\D(X)).
+\end{equation}
+Here $\Surj$ denotes surjective homomorphisms in the indicated category.
+We prove in Section~\ref{sec:descent} that every ring surjection preserves
+augmentation, so restriction in~\eqref{eq:maps} is well defined.
+
+A \emph{kei} is a quandle in which each right translation is an
+involution. It is \emph{semi-Latin} if $y\mapsto x*y$ is injective for
+every $x$, and \emph{Latin} if these maps are bijective.
+
+\begin{mainthm}\label{thm:kei}
+Let $X$ be a semi-Latin kei. For every rack $Y$ both maps
+in~\eqref{eq:maps} are bijections. They restrict to bijections on
+isomorphisms.
+\end{mainthm}
+
+For instance, on $\Z$ the operation $x*y=2y-x$ gives a semi-Latin
+kei. Left translations have image a single parity class, and right
+translations preserve parity. Thus this example is neither Latin
+nor connected.
+
+Our second result concerns a group $G$ acting on a rack $X$ on the
+left. Write $G^{(3)}$ for its third derived subgroup. A \emph{mixed
+identity} of $G$ is a word in a free product $G*F$ with a finitely
+generated free group $F$ that evaluates to $1$ under every substitution
+in $G$ fixing the constants. It is trivial if it is $1$ in $G*F$.
+
+\begin{mainthm}\label{thm:action}
+Suppose that $G$ has no nontrivial mixed identities, that $G^{(3)}$
+contains an element of infinite order, and that every cyclic subgroup
+of $G^{(3)}$ has infinite index in $G^{(3)}$. Suppose there is an
+injection $c\colon X\to G\setminus\{1\}$ whose image generates $G$
+and which satisfies
+\[
+ c(gx)=gc(x)g^{-1},\qquad x*y=c(y)x.
+\]
+Then for every rack $Y$ both maps in~\eqref{eq:maps} are bijections
+and restrict to bijections on isomorphisms.
+\end{mainthm}
+
+In particular this applies to a generating conjugacy class of a
+nonidentity element, with $x*y=y^{-1}xy$ and $c(y)=y^{-1}$
+(Corollary~\ref{thm:group}). In both theorems the target is a quandle.
+Indeed, in Theorem~\ref{thm:action} equivariance gives
+$c(x*x)=c(x)$ and $c$ is injective. The source may be any rack.
+
+For either target we obtain
+\[
+ Y\cong X\quad\Longleftrightarrow\quad
+ \Z[Y]\cong\Z[X]\quad\Longleftrightarrow\quad
+ \D(Y)\cong\D(X).
+\]
+The common argument starts from a surjection of ideals. We show that
+its kernel is invariant under the right translations of $Y$. The
+resulting endomorphisms of $\D(X)$ have to be recognized as right
+translations of $X$. Section~\ref{sec:pairing} uses an integral pairing
+and the quotient by $\D(X)(\D(X)^2)$ for this purpose.
+Section~\ref{sec:conj} instead recovers operators in the group ring
+from their products and separates their coefficients using mixed words.
+
+\subsection*{Formalization}
+Theorems~\ref{thm:kei} and~\ref{thm:action} and
+Corollary~\ref{thm:group} have been formalized in Lean~4.
+The \href{https://github.com/achurakovski/QndLean4}{QndLean4 repository}
+contains the source files, a guide to the proofs and an audit of axiom
+dependencies. In particular, the assumptions on $G$ in
+Theorem~\ref{thm:action} are explicit hypotheses of the Lean statement.
+
+\section{Rack rings and descent}\label{sec:descent}
+
+A \emph{right rack} is a nonempty set $X$ with a binary operation $*$
+such that $R_y(x)=x*y$ is bijective for every $y$ and
+\[
+ (x*y)*z=(x*z)*(y*z).
+\]
+A \emph{quandle} is a rack satisfying $x*x=x$. Morphisms preserve the
+operation. Each $R_y$ is an automorphism. We call $X$ connected when the
+group generated by the $R_y$ acts transitively on $X$. We compose
+operators from right to left.
+
+The \emph{integral rack ring} $\Z[X]$ is the free abelian group on
+the symbols $a_x$, with multiplication extended bilinearly from
+$a_xa_y=a_{x*y}$. The augmentation $\varepsilon_X\colon\Z[X]\to\Z$
+sends $a_x$ to $1$. Its kernel $\D(X)$ is a two-sided ideal generated
+additively by $a_x-a_y$. For a fixed target $X$ write $\D=\D(X)$.
+A product of additive subgroups denotes the subgroup spanned by their
+products, with the indicated parentheses. Write $R_v$ for right
+multiplication by $v\in\Z[X]$. With $v=a_x$ this agrees with the
+additive extension of $R_x$, which preserves $\D$ and its products.
+In particular
+\[
+ (R_x-R_y)p=p(a_x-a_y),\qquad p\in\D.
+\]
+
+\begin{lemma}\label{lem:augmentation}
+Every nonzero ring homomorphism $\Z[Y]\to\Z$ is the augmentation.
+\end{lemma}
+\begin{proof}
+Let $\lambda$ be such a homomorphism and put $u_i=\lambda(a_i)$.
+If $u_i=0$, then $u_{j*i}=u_j u_i=0$ for every $j$.
+Bijectivity of $R_i$ would imply $\lambda=0$.
+Moreover $R_{i*i}=R_i R_i R_i^{-1}=R_i$. Thus
+$u_i u_{i*i}=u_{i*(i*i)}=u_{i*i}=u_i^2$.
+Cancelling $u_i$ gives $u_{i*i}=u_i$, whence $u_i=1$.
+\end{proof}
+
+For a ring surjection $F\colon\Z[Y]\sur\Z[X]$, the composite
+$\varepsilon_X F$ is nonzero and hence equals $\varepsilon_Y$.
+Taking preimages under $F$ gives $F(\D(Y))=\D(X)$. If $X$ is a
+singleton, the three sets in~\eqref{eq:maps} are singletons.
+In this case an isomorphism at any of the three stages exists exactly
+when $Y$ is a singleton. We henceforth assume $|X|>1$.
+
+Two annihilator conditions on the target will be used at different stages. They are
+\begin{align}
+ b\in\D,\qquad b\D^2=0&\ \Longrightarrow\ b=0,\label{eq:left}\\
+ b\in\D,\qquad \D b=0&\ \Longrightarrow\ b=0.\label{eq:right}
+\end{align}
+
+\begin{lemma}\label{lem:descent}
+Assume~\eqref{eq:left}. Each ring surjection $f\colon\D(Y)\sur\D$ induces unique surjective ring endomorphisms $T_i$ of $\D$ with $T_i f=fR_i$ for $i\in Y$. If $Y$ is a kei then $T_i^2=1$. In all cases
+\begin{equation}\label{eq:desc}
+ T_i-T_j=R_{f(a_i-a_j)}\big|_{\D},
+ \qquad T_i T_j=T_{j*i} T_i \,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k\in\ker f$, the element $b=f(R_i k)$ is independent of $i$, since $(R_i-R_j)k=k(a_i-a_j)$. For $v\in\D(Y)$ we also have $kv\in\ker f$. Hence
+\begin{equation*}
+ b f(R_i v)=f(R_i(kv))
+\end{equation*}
+is independent of $i$. Subtracting the equality for $j$ gives $b(f(v)f(a_i-a_j))=0$. The products in parentheses span $\D^2$ because $f$ is onto. Thus $b=0$ by~\eqref{eq:left}. This proves $R_i(\ker f)\subseteq\ker f$. The induced map is surjective since $R_i$ is onto. All the identities now descend from the identities on $\D(Y)$.
+\end{proof}
+
+The lemma uses only forward invariance of the kernel. In particular, when the source is arbitrary we will have to work with surjective endomorphisms.
+
+\begin{lemma}\label{lem:recognition}
+Assume~\eqref{eq:left} and~\eqref{eq:right}. Suppose that for every $f\colon\D(Y)\sur\D$ as above each $T_i$ is the restriction of a right translation of~$X$. Then both maps in~\eqref{eq:maps} are bijections for this source and target, and so are their restrictions to isomorphisms.
+\end{lemma}
+
+\begin{proof}
+Write $T_i=R_{\varphi(i)}|_{\D}$. Condition~\eqref{eq:right} gives uniqueness of $\varphi(i)$ and, by~\eqref{eq:desc}, gives
+\begin{equation}\label{eq:diff}
+ f(a_i-a_j)=a_{\varphi(i)}-a_{\varphi(j)}\,.
+\end{equation}
+These differences span $\D$. If an element of $X$ were missing from the image of $\varphi$, its coefficient in every element of $\D$ would be zero. Thus $\varphi$ is onto. Cancelling $T_i$ in the second identity of~\eqref{eq:desc} and using $R_x R_y R_x^{-1}=R_{y*x}$ proves $\varphi(j*i)=\varphi(j)*\varphi(i)$.
+
+The linear extension $\Z[\varphi]$ restricts to $f$. For any other extension $F$ in the middle set of~\eqref{eq:maps}, the elements $F(a_i)-a_{\varphi(i)}$ have a common value $b\in\D$ by~\eqref{eq:diff}. For $p\in\D(Y)$ we have
+\begin{equation*}
+ f(p)F(a_i)=F(p a_i)=T_i f(p)=f(p)a_{\varphi(i)}\,.
+\end{equation*}
+Now $\D b=0$, so $b=0$. Conversely every rack surjection gives surjections on both rings. Finally, injectivity of $f$ forces injectivity of $\varphi$ by~\eqref{eq:diff}. This proves the isomorphism assertion.
+\end{proof}
+
+\section{Involutions on the augmentation ideal}\label{sec:pairing}
+
+Let $X$ be a kei. We first consider surjective endomorphisms
+$f\colon\D\sur\D$. The right translations of the source are then
+involutions, and so are the operators $T_i$ of Lemma~\ref{lem:descent}
+whenever they are defined. We will use the multiplication on $\D$
+to prove that each $T_i$ preserves differences of basis elements
+when $X$ is connected or semi-Latin. The passage to an arbitrary source
+rack will use this result only for the target $X$ itself.
+
+On $\Z[X]$ take the integral pairing defined by
+$\ip{a_x}{a_y}=[x=y]$, where brackets denote the indicator of a statement.
+Involutivity gives
+\begin{equation}\label{eq:pairing}
+ \ip{pq}{r}=\ip{p}{rq}\,.
+\end{equation}
+Indeed, on the basis this is the equivalence
+$x*y=z\ \Longleftrightarrow\ x=z*y$.
+
+We shall use the following observation. If $0\ne p\in\D$, choose
+coefficients $p_x>0$ and $p_y<0$, and put $q=a_x-a_y$. Then
+\[
+ \ip{p-q}{p-q}=\ip{p}{p}-2(p_x-p_y)+2\leq \ip{p}{p}-2.
+\]
+Thus every nonzero $p\in\D$ satisfies $\ip{p}{p}\geq 2$. Applying
+this bound to $p-q$ shows that
+\[
+ 0<\ip{p}{p}<4\quad\Longrightarrow\quad p=a_x-a_y.
+\]
+
+\begin{lemma}\label{lem:defect}
+Suppose that the translations descend along $f\colon\D\sur\D$.
+The bilinear form
+\[
+ B(p,r)=\ip{T_i p}{r}-\ip{p}{T_i r},\qquad p,r\in\D,
+\]
+is independent of $i$ and satisfies $B(\D,U)=0$, where
+$U=\D(\D^2)$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:desc}, $T_i-T_j$ is right multiplication by
+$f(a_i-a_j)$, hence symmetric by~\eqref{eq:pairing}. This proves
+independence of $i$. Since $T_i$ preserves products and $T_i^2=1$,
+\begin{align*}
+ B(pq,r)
+ &=\ip{(T_i p)(T_i q)}{r}-\ip{pq}{T_i r}\\
+ &=\ip{T_i p}{r(T_i q)}-\ip{p}{T_i(r(T_i q))}\\
+ &=B(p,r(T_i q)).
+\end{align*}
+Subtracting the equality for $j$ gives $B(p,r(q f(a_i-a_j)))=0$.
+The elements $f(a_i-a_j)$ span $\D$, so the second arguments span $U$.
+\end{proof}
+
+\subsection{The connected case}
+
+\begin{lemma}\label{lem:connected}
+If $X$ is a connected kei, condition~\eqref{eq:left} holds and each
+$T_i$ preserves the pairing on $\D$.
+\end{lemma}
+
+\begin{proof}
+By connectedness the elements $a_{x*y}-a_x$ span $\D$. Indeed, a
+sequence of right translations joining two elements of $X$ expresses
+the corresponding difference as a telescoping sum. All $R_y$ induce
+the same operator on $\D/\D^2$, since $(R_y-R_z)\D\subseteq\D^2$.
+This operator is $-1$, as $R_y$ negates $a_{x*y}-a_x$. Applying it
+to $a_x-a_y$ gives
+\begin{equation}\label{eq:first}
+ [a_{x*y}-a_x]=2[a_y-a_x]\quad\text{in }\D/\D^2.
+\end{equation}
+Consequently any additive $\lambda\colon\D\to\Z$ vanishing on
+$\D^2$ has $2$-divisible image and is zero.
+
+The same conclusion holds if $\lambda$ vanishes on $U$. Indeed,
+in the exact sequence
+\begin{equation}\label{eq:short}
+ 0\longrightarrow\D^2/U\longrightarrow\D/U
+   \longrightarrow\D/\D^2\longrightarrow0
+\end{equation}
+the restriction to the first nonzero term vanishes, since for
+each $u\in\D$ the functional $v\mapsto\lambda(uv)$ vanishes on
+$\D^2$. Thus $\lambda$ factors through the last nonzero term.
+We have proved
+\begin{equation}\label{eq:vanish}
+ \Hom_{\Z}(\D/\D^2,\Z)=0,\qquad
+ \Hom_{\Z}(\D/U,\Z)=0.
+\end{equation}
+
+Suppose $b\D^2=0$. For fixed $z\in\D$, the functional
+$v\mapsto\ip{bz}{bv}$ vanishes on $\D^2$, hence also at $z$.
+Thus $b\D=0$. Now $\ip{b}{xy}=\ip{by}{x}=0$ for $x,y\in\D$.
+Applying the first vanishing again to $\ip{b}{-}$ gives $b=0$.
+This proves~\eqref{eq:left} and hence gives the operators $T_i$
+by Lemma~\ref{lem:descent}.
+
+By Lemma~\ref{lem:defect}, $B(p,-)$ factors through $\D/U$.
+The second vanishing in~\eqref{eq:vanish} gives $B=0$. Each $T_i$
+is now a symmetric involution and hence preserves the pairing.
+\end{proof}
+
+\subsection{The infinite case}
+
+Every finite semi-Latin kei is connected, since every left
+translation is bijective. For an infinite semi-Latin kei we use
+a second difference of translates.
+
+\begin{lemma}\label{lem:shift}
+For any kei and any $d=R_xR_y$ one has
+\begin{equation}\label{eq:shift}
+ (d^2+d^{-2}-2)p=-(R_y p+R_x p)(a_x-a_y)^2\in U
+ \qquad(p\in\D).
+\end{equation}
+In particular the left side is zero if $p\D^2=0$.
+\end{lemma}
+
+\begin{proof}
+Right multiplication by $-(a_x-a_y)^2$ is the operator
+\[
+ R_{x*y}+R_{y*x}-R_x-R_y
+ =R_yR_xR_y+R_xR_yR_x-R_x-R_y.
+\]
+Composing on the right with $R_y+R_x$ gives $d^2+d^{-2}-2$.
+The subgroup $\{p\in\D\mid p\D^2=0\}$ is invariant under every $R_x$,
+since these are ring automorphisms preserving $\D$.
+\end{proof}
+
+\begin{lemma}\label{lem:infinite}
+For an infinite semi-Latin kei $X$, condition~\eqref{eq:left}
+holds and each $T_i$ takes differences of basis elements to
+differences of basis elements.
+\end{lemma}
+
+\begin{proof}
+Given $p\in\D$, fix $y$ and choose $x$ so that for $d=R_xR_y$ we have
+$\ip{p}{d^2p}=\ip{p}{d^{-2}p}=0$. Indeed,
+\[
+ d^2(z)=(((z*y)*x)*y)*x=(z*y)*(y*x)
+\]
+by self-distributivity and involutivity. By the semi-Latin hypothesis
+this expression is injective in $x$.
+For each pair $z,w$ occurring in $p$, the equation $d^2(z)=w$
+therefore excludes at most one $x$. Avoiding these finitely many
+values works for $d^2$ and its inverse simultaneously.
+
+If $b\D^2=0$, choose $d$ as above for $p=b$. Pairing~\eqref{eq:shift}
+with $b$ gives $2\ip{b}{b}=0$. Thus $b=0$ and the translations
+descend by Lemma~\ref{lem:descent}.
+
+Fix $T=T_i$. By Lemma~\ref{lem:defect}, the symmetric form
+\[
+ C(p,r)=\ip{Tp}{Tr}-\ip{p}{r}=B(p,Tr)
+\]
+factors through $\D/U$ in both variables, since $T(U)=U$.
+Put $p=T(a_s-a_t)$ for $s\ne t$ and choose $d$ as above for this $p$.
+Set
+\[
+ u=2p+d^2p+d^{-2}p,\qquad v=d^2p-d^{-2}p.
+\]
+By~\eqref{eq:shift}, $u\equiv4p\pmod U$. Thus $C(u,u)=16C(p,p)$.
+Since $d$ permutes the basis and $\ip{p}{d^{\pm2}p}=0$, expansion gives
+\[
+ \ip{u}{u}+\ip{v}{v}=8\ip{p}{p},\qquad
+ \ip{u}{p}=2\ip{p}{p}.
+\]
+Substituting $Tp=a_s-a_t$ into the equality for $C$ now yields
+\[
+ \ip{Tu}{Tu}+\ip{v}{v}+8\ip{p}{p}=32.
+\]
+Here $u\ne0$ by the second pairing identity, so $Tu\ne0$.
+It follows that $0<\ip{p}{p}<4$, and the observation at the
+start of the section gives the assertion.
+\end{proof}
+
+\subsection{From differences to permutations}
+
+We use the same symbol for a self-map of $X$ and its additive
+extension to $\Z[X]$. The following lemma lets us evaluate an
+identity on $\D$ at individual basis elements.
+
+\begin{lemma}\label{lem:columns}
+Let $s,t\colon X\sur X$ be surjections, let $r$ be a permutation
+of $X$, and let $b\in\D$. If $s-t=R_b r$ on $\D$, the equality
+holds on $\Z[X]$.
+\end{lemma}
+
+\begin{proof}
+The difference between the two sides has a constant value $v$ on
+the $a_z$. If $X$ is finite, all three maps are permutations.
+Summing over $z$ gives $|X|v=0$, since $\varepsilon(b)=0$ and each
+right translation permutes the basis. Thus $v=0$.
+
+If $X$ is infinite, fix $w\in X$. The coefficient of $a_w$ in
+$a_{r(z)}b$ vanishes outside a finite set of $z$, since for each
+$x$ occurring in $b$ the equation $r(z)*x=w$ has a unique solution.
+A positive coefficient of $a_w$ in $v$ would force $s$ to take
+the value $w$ on a cofinite subset of $X$, contradicting
+surjectivity. A negative coefficient gives the same contradiction
+for $t$.
+\end{proof}
+
+\begin{proposition}\label{prop:perm}
+Suppose that $X$ is a semi-Latin kei with $|X|>1$. For every
+$f\colon\D\sur\D$, each $T_i$ is induced by an involutive
+permutation of~$X$.
+\end{proposition}
+
+\begin{proof}
+Fix $T=T_i$. By Lemmas~\ref{lem:connected} and~\ref{lem:infinite}
+and the observation preceding Lemma~\ref{lem:defect}, $T$ preserves
+differences of basis elements. Choose $o\in X$. The elements
+$T(a_x-a_o)$ for $x\ne o$ are distinct nonzero differences, and
+any two differ by a difference of basis elements. For distinct
+nonzero differences $a_u-a_v$ and $a_w-a_z$ this is possible exactly
+when $u=w$ or $v=z$. If two share their first index, their second
+indices are distinct, forcing every other member of the family
+to share the same first index. Otherwise all second indices agree.
+
+Taking the common index for $t(o)$ and the other index in
+$T(a_x-a_o)$ for $t(x)$ gives a map $t\colon X\to X$ and a common
+sign $\eta\in\{1,-1\}$ with $T=\eta t$ on~$\D$.
+From $T^2=1$ we get
+$a_{t^2(x)}-a_{t^2(y)}=a_x-a_y$ for all $x,y$. Taking $y\ne x$
+shows that $t^2(x)=x$, so $t$ is a permutation.
+
+Multiplicativity of $T$ applied to $p(a_x-a_y)$ for $p\in\D$
+gives
+\[
+ tR_x-tR_y=R_{\eta(a_{t(x)}-a_{t(y)})}t
+ \quad\text{on }\D.
+\]
+By Lemma~\ref{lem:columns} we can evaluate this equality on $a_y$,
+obtaining
+\[
+ a_{t(y*x)}-a_{t(y)}
+ =\eta\bigl(a_{t(y)*t(x)}-a_{t(y)}\bigr).
+\]
+For $x\ne y$, both unsigned differences have coefficient $-1$ at $a_{t(y)}$
+by left injectivity and idempotence. Comparing coefficients gives $\eta=1$.
+\end{proof}
+
+\subsection{Recognizing the translations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kei}]
+Suppose $|X|>1$. Condition~\eqref{eq:left} follows from
+Lemmas~\ref{lem:connected} and~\ref{lem:infinite}. For~\eqref{eq:right},
+let $b\in\D$ satisfy $\D b=0$. Applying Lemma~\ref{lem:columns}
+with $s=t=r=1$ gives $a_z b=0$ for every $z$. Since $x\mapsto z*x$
+is injective, the coefficient of $a_z b$ at $a_{z*x}$ equals the
+coefficient of $b$ at $a_x$. Thus $b=0$.
+
+Let $f\colon\D(Y)\sur\D$ be a ring surjection. Assume for the
+moment that the $T_i$ are induced by surjective maps
+$t_i\colon X\sur X$. By~\eqref{eq:desc} and Lemma~\ref{lem:columns},
+\[
+ a_{t_i(z)}-a_{t_j(z)}=a_z f(a_i-a_j)
+             \qquad (i,j\in Y,\ z\in X).
+\]
+Fix $i$ and choose $j$ with $v=f(a_i-a_j)\ne0$. Such $j$ exists
+because the differences with fixed $i$ span $\D(Y)$ and $\D\ne0$.
+Some coefficient $v_x$ is positive, since $\varepsilon(v)=0$.
+For every $z\in X$, comparison at $a_{z*x}$ gives
+\[
+ 0<v_x=[t_i(z)=z*x]-[t_j(z)=z*x].
+\]
+Thus $t_i=R_x$.
+
+For $Y=X$, Proposition~\ref{prop:perm} provides the required
+maps $t_i$. Lemma~\ref{lem:recognition} therefore applies to
+every surjective endomorphism of $\D$. For an arbitrary rack $Y$,
+each $T_i\colon\D\sur\D$ is such an endomorphism by
+Lemma~\ref{lem:descent}. The case $Y=X$ just proved gives a
+surjection $t_i\colon X\sur X$ inducing $T_i$. The preceding
+argument identifies all $t_i$ as right translations, and one
+more application of Lemma~\ref{lem:recognition} completes the proof.
+\end{proof}
+
+\section{Recognition from a group action}\label{sec:conj}
+
+Assume the hypotheses of Theorem~\ref{thm:action}. Write $gx$ for the
+action on $X$ and its additive extension to $\Z[X]$. The identities
+\[
+ c(gx)=gc(x)g^{-1},\qquad x*y=c(y)x
+\]
+give $g(x*y)=(gx)*(gy)$. Thus each $g$ acts by ring automorphisms
+on $\Z[X]$ and preserves $\D$ and $\D^2$. We will first show that
+products in $\D$ detect the action of $\Z[G]$ in two variables. Then
+we will recover each descended translation as an element of $\Z[G]$.
+The same detection result will force it to be a single group element.
+
+\subsection{Simultaneous substitutions}
+
+A word in finitely many variables with constants in $G$ can be
+evaluated in a group $A$ by choosing a homomorphism $G\to A$ and
+values of the variables in $A$. We use the following form of the
+absence of nontrivial mixed identities~\cite[Section~5]{HO}.
+If a word has a nonidentity value in some $A$, it has a nonidentity
+value in $G$ with the constants fixed. Indeed, the universal evaluation
+in the free product of $G$ with the free group on the variables
+maps to every such evaluation.
+
+\begin{lemma}\label{lem:conjugates}
+If finitely many words are simultaneously nonidentity under one
+evaluation in $A$, they are simultaneously nonidentity under some
+substitution in $G$ fixing the constants. Moreover, for $a,b\in G$
+different from $1$, some conjugate of $b$ does not commute with $a$.
+\end{lemma}
+
+\begin{proof}
+We use the commutator argument of~\cite[proof of Proposition~5.3]{HO}.
+Suppose two words $u,v$ have values $a,b\ne1$ in $A$. Let $A$ act by
+left multiplication on itself and fix an extra element $\infty$.
+In the permutation group of $A\sqcup\{\infty\}$ take $t$ to be the
+transposition of $1$ and $\infty$. Then $tbt^{-1}$ sends $\infty$
+to $b$, whereas $a$ fixes $\infty$ and moves $b$. Thus the word
+$[tvt^{-1},u]$ in one additional variable has a nonidentity value.
+The remaining words still have nonidentity values since the action
+of $A$ is faithful.
+
+Replacing two words by this commutator reduces the number of words
+by one. A substitution keeping the commutator nonidentity does the
+same for both original words. Induction now reduces the assertion
+to the defining property of $G$. For the last assertion take
+$A=G$ and use this property on $[tbt^{-1},a]$ itself.
+\end{proof}
+
+\subsection{Products of differences}
+
+\begin{lemma}\label{lem:tensor}
+The homomorphism
+\begin{equation}\label{eq:tensor}
+ \Z[G]\otimes_{\Z}\Z[G]\longrightarrow
+ \Hom_{\Z}(\D\otimes_{\Z}\D,\D^2),\qquad
+ g\otimes k\longmapsto\bigl(p\otimes q\mapsto(gp)(kq)\bigr)
+\end{equation}
+is injective.
+\end{lemma}
+
+\begin{proof}
+Fix $o\in X$, put $m=c(o)\ne1$ and let $P\subset G\times G$ be
+finite. We seek $s_0,s_1,t_0,t_1\in G$ for which the elements
+\[
+ (gs_i o)*(kt_j o),\qquad (g,k)\in P,\quad i,j\in\{0,1\},
+\]
+are pairwise distinct. Their labels are the words $B_{k,j}A_{g,i}B_{k,j}^{-1}$,
+where
+\[
+ A_{g,i}=g s_i m s_i^{-1}g^{-1},\qquad
+ B_{k,j}=k t_j m t_j^{-1}k^{-1}.
+\]
+It suffices to separate these words in one permutation group and
+apply Lemma~\ref{lem:conjugates} to their pairwise quotients.
+
+Put $I=\{0,1\}$. Let $G$ act on
+\[
+ \{\infty\}\ \sqcup\ (I\times G)\ \sqcup\ (I^2\times G^2)
+\]
+by fixing $\infty$ and multiplying the last coordinate of each tuple
+on the left. For $s_i$ interchange $\infty$ and $(i,1)$. For $t_j$
+interchange $(i,u)$ and $(i,j,u,1)$ for every $i\in I$ and $u\in G$.
+Each permutation fixes all remaining elements. As $m\ne1$,
+$A_{g,i}$ sends $\infty$ to $(i,gm)$ and $B_{k,j}$ fixes $\infty$
+and sends $(i,u)$ to $(i,j,k^{-1}u,km)$. Hence
+\[
+ B_{k,j}A_{g,i}B_{k,j}^{-1}(\infty)=(i,j,k^{-1}gm,km).
+\]
+This tuple determines $i,j,k,g$, as required.
+
+Choose the resulting substitution in $G$ and set
+$p=a_{s_1o}-a_{s_0o}$ and $q=a_{t_1o}-a_{t_0o}$. For a sum
+$\sum_{(g,k)\in P} b_{g,k}\,g\otimes k$, the coefficient of
+$a_{(gs_1o)*(kt_1o)}$ in its value on $p\otimes q$ is precisely
+$b_{g,k}$. This proves injectivity.
+\end{proof}
+
+If $u\in\Z[G]$ satisfies $up=0$ for every $p\in\D$, then
+$u\otimes1$ maps to zero in~\eqref{eq:tensor}, so $u=0$.
+We may therefore identify $\Z[G]$ with a subring of $\End_{\Z}(\D)$.
+The additive map
+\[
+ \rho\colon\Z[X]\longrightarrow\Z[G],\qquad a_x\longmapsto c(x)
+\]
+satisfies $\rho(v)p=pv$ for $p\in\D$ and
+$\rho(gv)=g\rho(v)g^{-1}$. Since the labels are distinct, $\rho$
+is injective. This proves~\eqref{eq:right}.
+
+\subsection{The ideal generated by the square}
+
+Equivariance of $\rho$ and invariance of $\D^2$ give a two-sided
+ideal of the associative group ring,
+\[
+ J=\Z[G]\rho(\D^2)=\rho(\D^2)\Z[G].
+\]
+Write $G'=[G,G]$, $G''=[G',G']$ and $H=G^{(3)}=[G'',G'']$.
+
+\begin{lemma}\label{lem:derived}
+For each $n\in H$ one has $n-1\in J$. Every $H$-orbit on $X$ is
+infinite. The subgroup $\D^H$ of $H$-fixed elements is zero and~\eqref{eq:left} holds.
+\end{lemma}
+
+\begin{proof}
+For $p\in\D$ we have $(c(x)-c(y))p=p(a_x-a_y)\in\D^2$.
+Since $c(X)$ generates $G$, the image of $G$ on $\D/\D^2$ is cyclic.
+Thus $(g-1)\D\subseteq\D^2$ for every $g\in G'$. For each $x\in X$
+the map
+\[
+ G'\longrightarrow(\Z[G]/J,+),\qquad
+ g\longmapsto\rho(ga_x-a_x)+J
+\]
+is a homomorphism. Indeed, the difference between its value at $gk$
+and the sum of its values at $g,k\in G'$ is represented by
+$\rho((g-1)(k-1)a_x)$, which belongs to $J$ since $(k-1)a_x\in\D$.
+Consequently $gc(x)g^{-1}\equiv c(x)\pmod J$ for $g\in G''$.
+The labels generate $G$, so the images of $G''$ are central units
+modulo $J$. Their commutators give the first assertion.
+
+Choose $h\in H$ of infinite order. If $Hx$ has finite size $d$,
+then $n^{d!}x=x$ for every $n\in H$. By normality of $H$, this
+applies to $n=ghg^{-1}$ for every $g\in G$. Equivariance would
+then make $c(x)$ commute with every conjugate of $h^{d!}$, contrary
+to Lemma~\ref{lem:conjugates}. The coefficients of an $H$-fixed
+element are constant on each of these infinite orbits, so a finite
+sum fixed by $H$ must vanish.
+
+Finally $b\D^2=0$ for $b\in\D$ implies $\rho(\D^2)b=0$, hence
+$Jb=0$. The first assertion gives $b\in\D^H=0$.
+\end{proof}
+
+\subsection{Recovering an operator from its products}
+
+\begin{lemma}\label{lem:two}
+Let $\Z[G]$ act faithfully on an abelian group $L$. Suppose that
+$H\le G$ contains an element $h$ of infinite order, every cyclic
+subgroup of $H$ has infinite index in $H$, and $L^H=0$. If
+$T\in\End_{\Z}(L)$ satisfies
+\[
+ (n-1)T,\ T(n-1)\in\Z[G]\qquad(n\in H),
+\]
+then $T\in\Z[G]$.
+\end{lemma}
+
+\begin{proof}
+Put $D=(h-1)T$ and $E_k=T(k-1)$ for $k\in H$. Faithfulness gives
+$D(k-1)=(h-1)E_k$ in $\Z[G]$. Thus the class of $D$ in the right
+module
+\[
+ \Z[G]/(h-1)\Z[G]\ \cong\ \Z[\langle h\rangle\backslash G]
+\]
+is fixed by $H$. Here the quotient identifies $g$ with $hg$,
+leaving one generator for each coset. The stabilizer in $H$ of
+$\langle h\rangle g$ is $H\cap g^{-1}\langle h\rangle g$, a cyclic
+subgroup. All orbits are therefore infinite, so the module has no
+nonzero $H$-fixed elements. Write $D=(h-1)B$ with $B\in\Z[G]$.
+
+Multiplication by $h-1$ on either side of $\Z[G]$ is injective,
+since left and right translation by $h$ both have infinite orbits.
+Cancelling on the left gives $E_k=B(k-1)$ for all $k\in H$. Now
+$(n-1)(T-B)$ lies in $\Z[G]$ and its product on the right with
+$h-1$ is zero by the equality for $k=h$. Cancelling on the right
+gives $(n-1)(T-B)=0$ for every $n\in H$. The image of $T-B$
+lies in $L^H=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:action}]
+Let $f\colon\D(Y)\sur\D$ be a ring surjection. Lemma~\ref{lem:derived} verifies the hypothesis of Lemma~\ref{lem:descent}. Fix $j\in Y$ and
+write $T=T_j$, $v_i=f(a_i-a_j)$. By~\eqref{eq:desc} both
+$T$ and $T+\rho(v_i)=T_i$ preserve multiplication. Subtracting
+their multiplicativity identities gives
+\[
+ (pq)v_i=(pv_i)(Tq)+(Tp)(qv_i)+(pv_i)(qv_i).
+\]
+Reading this as an equality of operators on $p$ yields
+\begin{equation}\label{eq:recover}
+ \rho(qv_i)T=\rho(v_i)\rho(q)-\rho(Tq)\rho(v_i)
+                   -\rho(qv_i)\rho(v_i)\in\Z[G].
+\end{equation}
+The $v_i$ span $\D$, hence the $qv_i$ span $\D^2$. It follows that
+$\rho(w)T\in\Z[G]$ for every $w\in\D^2$. Also
+$T\rho(w)=\rho(Tw)T$ and $Tw\in\D^2$. The two descriptions of $J$
+now give $JT\subseteq\Z[G]$ and $TJ\subseteq\Z[G]$.
+By Lemma~\ref{lem:derived} these inclusions give the hypotheses
+of Lemma~\ref{lem:two} with $L=\D$ and $H=G^{(3)}$. Thus $T\in\Z[G]$.
+
+Write $T=\sum_g b_g g$. Each $g$ preserves multiplication.
+By Lemma~\ref{lem:tensor}, the identity $T(pq)=(Tp)(Tq)$ implies
+\[
+ \sum_g b_g\,g\otimes g=\sum_{g,k}b_gb_k\,g\otimes k .
+\]
+In particular $b_g^2=b_g$ and $b_gb_k=0$ if $g\ne k$.
+Since $T$ is surjective and $X$ has infinite $H$-orbits, $\D\ne0$
+and exactly one coefficient is $1$. Thus each $T_i$ is represented
+by some $g_i\in G$.
+
+For fixed $i$, the elements $f(a_i-a_j)$ span $\D$ as $j$ varies.
+Choose $j$ with $f(a_i-a_j)\ne0$. By injectivity of $\rho$,
+\[
+ g_i-g_j=\rho(f(a_i-a_j))\ne0.
+\]
+The right side is a sum of labels with integer coefficients.
+Comparing coefficients at $g_i$ gives $g_i=c(x)$ for some $x\in X$,
+so $T_i=R_x|_{\D}$. Lemma~\ref{lem:recognition} finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{thm:group}
+Let $G$ satisfy the group hypotheses of Theorem~\ref{thm:action}.
+Suppose that the conjugacy class $X$ of $m\ne1$ generates $G$.
+Give $X$ the quandle operation $x*y=y^{-1}xy$. For every nonempty
+right rack $Y$ the two maps in~\eqref{eq:maps} are bijections and
+restrict to bijections on isomorphisms.
+\end{corollary}
+
+\begin{proof}
+Let $G$ act on $X$ by conjugation and take $c(x)=x^{-1}$.
+Inversion gives an injective equivariant labelling by nonidentity
+elements. The labels generate $G$ since their inverses do, and
+$c(y)$ acts as right translation by $y$. Apply Theorem~\ref{thm:action}.
+\end{proof}
+
+\subsection*{Use of AI tools}
+AI tools were used to search for potential counterexamples, to draft
+and revise the manuscript, and to assist with the Lean formalization.
+
+\begin{thebibliography}{Mat82}
+\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem[BPS]{BPS}
+V.~G.~Bardakov, I.~B.~S.~Passi and M.~Singh,
+\href{https://doi.org/10.1142/S0219498819501573}{\emph{Quandle rings}},
+J. Algebra Appl. \textbf{18} (2019), no.~8, 1950157.
+\href{https://arxiv.org/abs/1709.03069}{arXiv:1709.03069}.
+
+\bibitem[EFT]{EFT}
+M.~Elhamdadi, N.~Fernando and B.~Tsvelikhovskiy,
+\href{https://doi.org/10.1016/j.jalgebra.2019.02.011}{\emph{Ring theoretic aspects of quandles}},
+J. Algebra \textbf{526} (2019), 166--187.
+\href{https://arxiv.org/abs/1805.05908}{arXiv:1805.05908}.
+
+\bibitem[HO]{HO}
+M.~Hull and D.~Osin,
+\href{https://doi.org/10.1007/s11856-016-1411-9}{\emph{Transitivity degrees of countable groups and acylindrical hyperbolicity}},
+Israel J. Math. \textbf{216} (2016), 307--353.
+\href{https://arxiv.org/abs/1501.04182}{arXiv:1501.04182}.
+
+\bibitem[Joy82]{Joyce}
+D.~Joyce,
+\href{https://doi.org/10.1016/0022-4049(82)90077-9}{\emph{A classifying invariant of knots, the knot quandle}},
+J. Pure Appl. Algebra \textbf{23} (1982), 37--65.
+
+\bibitem[Mat82]{Matveev}
+S.~V.~Matveev,
+\href{https://www.mathnet.ru/eng/sm2837}{\emph{Distributive groupoids in knot theory}},
+Mat. Sb. (N.S.) \textbf{119(161)} (1982), 78--88 (in Russian).
+English translation, \href{https://doi.org/10.1070/SM1984v047n01ABEH002630}{Math. USSR-Sb. \textbf{47} (1984), 73--83}.
+
+\end{thebibliography}
+\end{document}
