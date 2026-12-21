@@ -4,7 +4,7 @@
 
 ## 2. Rack rings and descent
 
-The [augmentation](Reconstruction/RackRing.lean#L59) sends every basis element to one.
+The [augmentation](Reconstruction/RackRing.lean#L59-L62) sends every basis element to one.
 [Lemma 2.1](Reconstruction/RackRing.lean#L114-L115) proves uniqueness among nonzero
 ring homomorphisms to the integers. This works even if the source fails
 idempotence. It uses the equality of the right translations indexed by
@@ -24,8 +24,8 @@ operators are known.
 
 [Lemma 2.3](Reconstruction/RackRing.lean#L356-L358) uses the right annihilator to
 recover a unique rack map. The two versions for
-[surjections](Reconstruction/RackRing.lean#L396-L398) and
-[isomorphisms](Reconstruction/RackRing.lean#L416-L418) follow by linear extension
+[surjections](Reconstruction/RackRing.lean#L396-L399) and
+[isomorphisms](Reconstruction/RackRing.lean#L416-L419) follow by linear extension
 and restriction.
 
 ## 3. Semi-Latin keis
@@ -36,7 +36,7 @@ the descended operators are involutions.
 1. The [pairing defect](Reconstruction/PairingDefect.lean#L61-L62) vanishes against
    products in $\Delta(\Delta^2)$. In the [connected case](Reconstruction/PairingDefect.lean#L224-L225)
    this gives preservation of the integral pairing.
-2. On an infinite semi-Latin kei a [double shift](Reconstruction/PairingDefect.lean#L308-L309)
+2. On an infinite semi-Latin kei a [double shift](Reconstruction/PairingDefect.lean#L308-L310)
    controls the defect. An [integer inequality](Reconstruction/ShiftBound.lean#L28-L34)
    bounds the square length of the image of a basis difference by a number
    strictly less than four. The [integral pairing](Reconstruction/IntegralPairing.lean#L149)
@@ -47,12 +47,12 @@ the descended operators are involutions.
 4. For an arbitrary source the descended maps are themselves surjective
    endomorphisms of the target ideal. Applying the case already proved gives
    [recognition](Reconstruction/KeiRecognition.lean#L452-L453) and
-   [Theorem A](Reconstruction/SemiLatinKei.lean#L132-L133). This avoids any
+   [Theorem A](Reconstruction/SemiLatinKei.lean#L132-L136). This avoids any
    assumption of involutivity on the source.
 
 ## 4. Group actions
 
-The [equivariant labels](Reconstruction/ConjugacyClasses.lean#L28) give an action
+The [equivariant labels](Reconstruction/ConjugacyClasses.lean#L28-L33) give an action
 of the integral group ring on the ideal.
 
 * [Simultaneous substitutions](Reconstruction/TensorSeparation.lean#L237)
@@ -66,11 +66,11 @@ of the integral group ring on the ideal.
 * [Lemma 4.4](Reconstruction/GroupRingOperators.lean#L375-L382)
   recovers an operator from its left and right products. The key step is
   [divisibility in the integral group ring](Reconstruction/GroupRingOperators.lean#L310-L314).
-* [Multiplicativity](Reconstruction/GroupRingOperators.lean#L552-L563)
+* [Multiplicativity](Reconstruction/GroupRingOperators.lean#L552-L568)
   forces a single group element. Comparing the differences then
   [identifies the labels](Reconstruction/LabelledRacks.lean#L139).
-  This proves [Theorem B](Reconstruction/ConjugacyClasses.lean#L261-L262) and
-  [Corollary 4.5](Reconstruction/ConjugacyClasses.lean#L330-L332).
+  This proves [Theorem B](Reconstruction/ConjugacyClasses.lean#L261-L263) and
+  [Corollary 4.5](Reconstruction/ConjugacyClasses.lean#L330-L335).
 
 ## Two independent rack lemmas
 
@@ -79,7 +79,7 @@ If each fibre admits an integer coordinate in which the kink acts by
 translation by one, the difference of the kink and the identity identifies
 the free abelian group of the rack with the kernel of summation over fibres.
 
-[Relative cohomology](Reconstruction/RelativeCohomology.lean#L150-L151).
+[Relative cohomology](Reconstruction/RelativeCohomology.lean#L150-L154).
 For a chain complex with surjective first differential and projective
 degree-zero term, the first cohomology with coefficients in a module is
 identified with homomorphisms from the first homology. Under the additional

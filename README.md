@@ -29,8 +29,8 @@ $$
 Here $\mathrm{Surj}$ denotes surjective rack homomorphisms in the first
 term and surjective ring homomorphisms in the other two.
 
-**[Theorem A](Reconstruction/SemiLatinKei.lean#L132-L133).**
-If $X$ is a [semi-Latin kei](Reconstruction/KeiRecognition.lean#L31), both
+**[Theorem A](Reconstruction/SemiLatinKei.lean#L132-L136).**
+If $X$ is a [semi-Latin kei](Reconstruction/KeiRecognition.lean#L31-L34), both
 arrows are bijections for every $Y$. The same holds for isomorphisms.
 
 A kei is a quandle with involutive right translations. It is semi-Latin if
@@ -38,17 +38,17 @@ each left translation is injective. For example, $x*y=2y-x$ on the integers
 satisfies these conditions, although each right translation preserves parity
 and no left translation is onto.
 
-**[Theorem B](Reconstruction/ConjugacyClasses.lean#L261-L262).**
+**[Theorem B](Reconstruction/ConjugacyClasses.lean#L261-L263).**
 Suppose $G$ acts on $X$ and there is an injective
-[labelling](Reconstruction/ConjugacyClasses.lean#L28) $c$ by nonidentity elements
+[labelling](Reconstruction/ConjugacyClasses.lean#L28-L33) $c$ by nonidentity elements
 generating $G$, with $c(gx)=gc(x)g^{-1}$ and $x*y=c(y)x$.
 The same conclusions hold under three hypotheses on $G$.
 
-* $G$ has [no nontrivial mixed identities](Reconstruction/TensorSeparation.lean#L52).
+* $G$ has [no nontrivial mixed identities](Reconstruction/TensorSeparation.lean#L52-L54).
 * The third derived subgroup $G^{(3)}$ contains an element of infinite order.
 * Every cyclic subgroup of $G^{(3)}$ has infinite index in $G^{(3)}$.
 
-**[Corollary 4.5](Reconstruction/ConjugacyClasses.lean#L330-L332).**
+**[Corollary 4.5](Reconstruction/ConjugacyClasses.lean#L330-L335).**
 Theorem B applies to a generating conjugacy class of a nonidentity element
 in such a group. For the convention $x*y=y^{-1}xy$, the label of $y$ is
 $y^{-1}$.
@@ -96,12 +96,12 @@ The following names are relative to the namespace `Reconstruction`.
 
 | Object | Lean declaration | Source |
 | --- | --- | --- |
-| Right rack | `Recognition.RightRack` | [RackRing.lean](Reconstruction/RackRing.lean#L28) |
+| Right rack | `Recognition.RightRack` | [RackRing.lean](Reconstruction/RackRing.lean#L28-L31) |
 | Integral rack ring | `Recognition.ZR` | [RackRing.lean](Reconstruction/RackRing.lean#L34) |
 | Augmentation ideal | `Recognition.Δ` | [RackRing.lean](Reconstruction/RackRing.lean#L73) |
-| Linear extension on isomorphisms | `Recognition.extendIso` | [RackRing.lean](Reconstruction/RackRing.lean#L408) |
-| Restriction on isomorphisms | `Recognition.restrictIso` | [RackRing.lean](Reconstruction/RackRing.lean#L411) |
-| Conjugacy class | `Action.Conjugates` | [ConjugacyClasses.lean](Reconstruction/ConjugacyClasses.lean#L272) |
+| Linear extension on isomorphisms | `Recognition.extendIso` | [RackRing.lean](Reconstruction/RackRing.lean#L408-L409) |
+| Restriction on isomorphisms | `Recognition.restrictIso` | [RackRing.lean](Reconstruction/RackRing.lean#L411-L413) |
+| Conjugacy class | `Action.Conjugates` | [ConjugacyClasses.lean](Reconstruction/ConjugacyClasses.lean#L272-L274) |
 
 For example, the following instance of Theorem A says that every
 isomorphism of augmentation ideals lifts to a unique isomorphism of
