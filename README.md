@@ -8,7 +8,7 @@ We prove that it does for semi-Latin keis and for certain racks with a group
 action. In fact, for either target, the ideal determines **every surjective
 homomorphism** into that target.
 
-[**Paper**](Reconstruction.pdf) · [LaTeX source](Reconstruction.tex) · [Proof guide](Proof.md) · [Lean library](QndLean4.lean)
+[**Paper**](main.pdf) · [LaTeX source](Reconstruction.tex) · [Proof guide](Proof.md) · [Lean library](QndLean4.lean)
 
 *Reconstruction from integral rack rings and their augmentation ideals*  
 Andrei Churakov

@@ -1,6 +1,6 @@
 # Proof guide
 
-[Paper](Reconstruction.pdf) · [Source](Reconstruction.tex) · [Main results](README.md)
+[Paper](main.pdf) · [Source](Reconstruction.tex) · [Main results](README.md)
 
 ## 2. Rack rings and descent
 
@@ -95,5 +95,5 @@ specific link.
 Run `lake --wfail build` for a build that treats warnings as failures.
 The [audit](Check.lean) checks that the full list of proof modules is
 present. It also prints the three principal Lean statements with their
-hypotheses. To rebuild the paper, run `pdflatex Reconstruction.tex`
+hypotheses. To rebuild the paper, run `pdflatex -jobname=main Reconstruction.tex`
 twice. The bibliography is included in the source.
