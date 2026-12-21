@@ -1,6 +1,6 @@
 module
 
-public import QndRecognition
+public import Reconstruction.RackRing
 public import Mathlib.Tactic.Abel
 
 @[expose] public section

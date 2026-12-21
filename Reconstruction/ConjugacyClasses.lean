@@ -1,14 +1,14 @@
 module
 
-public import QndLabelled
-public import QndDerived
-public import QndSeparation
+public import Reconstruction.LabelledRacks
+public import Reconstruction.DerivedSeries
+public import Reconstruction.TensorSeparation
 public import Mathlib.Algebra.MonoidAlgebra.Lift
 
 @[expose] public section
 
 /-!
-# From a group action to reconstruction
+# Equivariant labels and conjugacy classes
 
 The only action data are equivariant generating labels and the identity
 `x * y = tag y • x`. The two-sided operator bounds and the injectivity

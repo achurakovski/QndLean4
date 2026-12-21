@@ -1,6 +1,6 @@
 module
 
-public import QndRecognition
+public import Reconstruction.RackRing
 public import Mathlib.Data.Set.Finite.Basic
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic

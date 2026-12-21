@@ -1,7 +1,7 @@
 module
 
-public import QndRecognition
-public import QndOperators
+public import Reconstruction.RackRing
+public import Reconstruction.GroupRingOperators
 
 @[expose] public section
 

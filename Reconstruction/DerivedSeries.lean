@@ -15,7 +15,7 @@ public import Mathlib.RingTheory.Ideal.Span
 
 The group acts on the additive group of the rack ring. A label denotes
 the group element acting as a right translation, so the labels in the
-conjugation quandle are inverses of meridians.
+conjugation quandle are inverses of the elements of the class.
 -/
 
 namespace Reconstruction.Derived

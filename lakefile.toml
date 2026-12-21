@@ -1,6 +1,6 @@
 name = "qndLean4"
 version = "1.0.0"
-defaultTargets = ["QndLean4"]
+defaultTargets = ["QndLean4", "Check"]
 
 [[require]]
 name = "mathlib"
@@ -9,20 +9,8 @@ rev = "02a839bc624a28155c9f37ede1e7945c955633f4"
 
 [[lean_lib]]
 name = "QndLean4"
-roots = [
-  "QndLean4",
-  "QndAction",
-  "QndDerived",
-  "QndDescent",
-  "QndEnergy",
-  "QndFibres",
-  "QndInfinite",
-  "QndIntegral",
-  "QndKei",
-  "QndLabelled",
-  "QndOperators",
-  "QndPairing",
-  "QndRecognition",
-  "QndRelative",
-  "QndSeparation",
-]
+roots = ["QndLean4", "Reconstruction"]
+globs = ["QndLean4", "Reconstruction.+"]
+
+[[lean_lib]]
+name = "Check"

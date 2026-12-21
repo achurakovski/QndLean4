@@ -1,10 +1,19 @@
 module
 
-public import QndKei
-public import QndPairing
+public import Reconstruction.KeiRecognition
+public import Reconstruction.PairingDefect
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 @[expose] public section
+
+/-!
+# The integral pairing on the augmentation ideal
+
+Right multiplication is symmetric for the coefficient pairing of a kei.
+A nonzero element of the augmentation ideal with square length less than
+four is a difference of two basis elements. This observation gives the
+connected case of reconstruction and is used again for infinite keis.
+-/
 
 namespace Reconstruction.Integral
 
