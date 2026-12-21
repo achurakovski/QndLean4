@@ -11,11 +11,9 @@ sending each $a_x$ to $1$. We allow nonassociative rings without a unit.
 Given a rack map $Y\to X$, extend it linearly and then restrict to the augmentation ideal.
 When do these operations give bijections?
 
-\[
-\operatorname{Surj}(Y,X)
+$\operatorname{Surj}(Y,X)
 \longrightarrow \operatorname{Surj}(\mathbb Z[Y],\mathbb Z[X])
-\longrightarrow \operatorname{Surj}(\Delta(Y),\Delta(X)).
-]\
+\longrightarrow \operatorname{Surj}(\Delta(Y),\Delta(X)).$
 
 The first set consists of surjective rack homomorphisms. The other two consist of surjective
 ring homomorphisms. Each reconstruction theorem below proves that **both arrows are
