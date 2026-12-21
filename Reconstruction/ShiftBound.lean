@@ -5,7 +5,13 @@ public import Mathlib.Algebra.Ring.Int.Defs
 
 @[expose] public section
 
-/-! Integer pairing identities for the infinite semi-Latin case. -/
+/-!
+# An integral bound for the image of a difference
+
+The two translates of a vector pair trivially with it. When a descended
+involution preserves the pairing against their second difference,
+positivity bounds the square length of the vector by a strict inequality.
+-/
 namespace Reconstruction.Energy
 
 variable {B : Type*} [NonUnitalNonAssocRing B]

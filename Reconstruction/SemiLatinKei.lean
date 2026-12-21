@@ -1,14 +1,14 @@
 module
 
 public import Mathlib.Data.Set.Finite.Lattice
-public import QndKei
-public import QndIntegral
-public import QndEnergy
+public import Reconstruction.KeiRecognition
+public import Reconstruction.IntegralPairing
+public import Reconstruction.ShiftBound
 
 @[expose] public section
 
 /-!
-# Semi-Latin keis
+# Reconstruction for semi-Latin keis
 
 A double shift separates the indices of a finite integral sum from
 their images. The second difference belongs to the right-nested third

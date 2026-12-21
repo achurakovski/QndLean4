@@ -1,6 +1,6 @@
 module
 
-public import QndDescent
+public import Reconstruction.TranslationDescent
 public import Mathlib.Algebra.MonoidAlgebra.Lift
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.RingTheory.NonUnitalSubring.Basic
@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.NonUnitalSubring.Basic
 @[expose] public section
 
 /-!
-# Recognition in the integral rack ring
+# Rack rings, the augmentation ideal and recognition
 
 `MonoidAlgebra ℤ X` is the free abelian group on `X`, with its
 usual multiplication on singletons. Only a binary operation on `X`
