@@ -12,9 +12,11 @@ Given a rack map $Y\to X$, extend it linearly and then restrict to the augmentat
 When do these operations give bijections?
 
 $$
+
 \operatorname{Surj}(Y,X)
 \longrightarrow \operatorname{Surj}(\mathbb Z[Y],\mathbb Z[X])
 \longrightarrow \operatorname{Surj}(\Delta(Y),\Delta(X)).
+
 $$
 
 The first set consists of surjective rack homomorphisms. The other two consist of surjective
